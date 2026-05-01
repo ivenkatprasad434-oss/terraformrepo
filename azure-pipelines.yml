@@ -1,0 +1,28 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  terraformVersion: '1.5.0'
+
+steps:
+
+- task: TerraformInstaller@1
+  inputs:
+    terraformVersion: $(terraformVersion)
+
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: 'Venkatadosp'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      cd env/dev
+
+      terraform init
+
+      terraform plan -out=tfplan
+
+      terraform apply -auto-approve tfplan
